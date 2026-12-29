@@ -84,7 +84,7 @@ Elementor V4 resolves style rules from **lowest** to **highest** priority:
 
 1. **Theme Baseline / Built-in Element Fallback** (e.g., Flexbox default `10px` padding, Hello Elementor reset)
 2. **Default Styles** (Site-wide HTML tag defaults managed in Design System → Defaults: `h1`–`h6`, `p`, `span`, `a`, `div`, `header`, `section`, `article`, `aside`, `footer`, `main`, `nav`, `form`, `input`, `textarea`, `select`, `label`, `button`, `ul`, `li`, `details`, `summary`, `hr`, `img`, `video`; supports `normal`, `hover`, `focus`, `active`)
-3. **Global Classes** (Ordered in Class Manager — priority determined by class order; higher class wins when two classes conflict on the same property)
+3. **Global Classes** (Ordered in Class Manager / `reorder-classes` — **classes earlier in the order override later ones** when two classes conflict on the same property; place specific modifiers *before* base classes)
 4. **Local Class** (Pink indicator in editor — unique to that single element; **always overrides** Default Styles and Global Classes)
 
 **Editor Conflict Indicators:**
@@ -96,9 +96,9 @@ Elementor V4 resolves style rules from **lowest** to **highest** priority:
 **Golden Rules for Clean CSS:**
 - Put **1 value** in a **Variable** (color, font family, size/spacing token).
 - Put **reusable rule sets** in a **Global Class** (referencing Variables).
-- Keep Global Classes **non-overlapping** (e.g., base class `.btn` + modifier `.btn--primary`, `.btn--outline`).
+- Keep Global Classes **non-overlapping** (e.g., base class `.btn` + modifier `.btn--primary`, `.btn--outline`, ordered `.btn--primary` **before** `.btn`).
 - Use `local` class **only** for true one-off exceptions (like one hero container's specific background image or one unique alignment tweak).
-- Use **Logical Properties** (`padding-inline`, `padding-block`, `margin-inline`, `margin-block`, `inset-inline-start`) so layouts automatically adapt to LTR and RTL languages.
+- Use **Logical Properties** (`inset-inline-start`, `margin-inline-start`, `margin-inline-end`) where RTL mirroring matters; use standard `padding`/`margin`/`border-*` where the V4 schema emits cleaner native CSS without `custom_css` fallback strings.
 - Hard cap on Global Classes in Elementor storage: **1000 classes** per site — stay well under **60–120 clean classes** for most client sites!
 
 ---

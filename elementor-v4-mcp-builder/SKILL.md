@@ -71,47 +71,52 @@ Load **only** the reference you need for the current phase:
    1. Read `manage-global-variable-guide` to confirm exact payload shape for the installed version.
    2. Create **Variables** (`manage-global-variable`) — Colors, Fonts, and Sizes (if supported on client's plan).
    3. Set **Default Styles** (`manage-default-styles`) — `div` (`padding: 0`), `p`, `h1`–`h6`, `a`, `img`, `button`, `input`.
-   4. Create **Global Classes** (`manage-classes`) referencing Variable IDs — base classes first, modifiers second.
-   5. Order priority cleanly (`reorder-classes`) from broad/base → specific/modifier.
+   4. Create **Global Classes** (`manage-classes`) referencing Variable IDs — base classes and modifiers cleanly tokenized (`0` raw hex inside classes).
+   5. Order priority cleanly (`reorder-classes`) — **specific/modifiers earlier, broad/base classes later** (Elementor V4 rule: classes earlier in the order override later ones!).
    6. If hybrid V3 widgets exist (e.g., Nav Menu, WooCommerce, Theme widgets), advise syncing V4 color/font variables to V3 Global Colors/Fonts.
 
 ### Phase 4: Media & Image Production
 Follow [images-media-and-performance.md](./references/images-media-and-performance.md):
-1. Reuse real client photos/logo/SVGs from `list-assets` whenever high-quality.
+1. Reuse real client photos/logo/SVGs from `list-assets` whenever high-quality, and audit/backfill blank Media Library `alt_text` (skipping internal `Elementor-post-screenshot_*.png` files).
 2. Fill gaps with cohesive, matching-art-direction images (exact aspect ratios: Hero `16:9` ≤ 1920px, Split `4:3` ≤ 1200px, Cards `16:10` ≤ 800px, Portraits `4:5` with `object-position: center top`).
 3. Upload natively to WordPress Media Library (WebP/AVIF, descriptive filenames, concise alt text ≤ 125 chars). If direct MCP upload isn't available on the connected server, deliver an exact media upload manifest (filename, dimensions, ratio, alt text, target slot).
 4. Use **Font Awesome 7 SVG Icon Library** (4.4+) or clean `currentColor` outline SVGs — never mix icon styles or emojis.
 
 ### Phase 5: Build Templates & Pages in Staged Drafts
-Use [page-composition-patterns.md](./examples/page-composition-patterns.md) as structural reference:
+Use [page-composition-patterns.md](./examples/page-composition-patterns.md) for section trees and whole-site sitemaps:
 1. Check exact widget schemas via `elementor/get-widget-schema` before composing any element type you haven't inspected this session.
-2. Build **Global Header & Footer** first via Theme Builder (`manage-site-parts`, Pro) or reusable Components.
-3. For each page:
-   - Create as **draft** (`create-page`), set template via `update-page-settings`.
-   - Build in clear stages using `build-composition` (e.g., Hero + Trust → Services/Features → Proof → Interactive Tabs/FAQ/Form → Final CTA).
+2. Build in **multi-page order** (reuse existing Global Classes — aim for minimal one-off `local` styles):
+   1. **Global Header & Footer** via Theme Builder (`manage-site-parts`, Pro) — on **Elementor Free**, use Hello Theme nav/footer or saved reusable blocks.
+   2. **Homepage** first as the visual anchor (build in staged bands: Hero + Trust → Core Offering → Proof → Interactive Tabs/FAQ/Form → Closing CTA).
+   3. **Core Inner Pages** (About, Services/Offerings, Work/Portfolio/Pricing, Contact) reusing the exact same Design System tokens and classes.
+   4. **Utility & Legal Pages** (Thank You, 404, owner-approved Privacy Policy & Terms — never publish placeholder legal terms).
+   5. **Wire Every Link**: replace all `#` placeholder links across Header, Footer, cards, and CTAs; assign Static Homepage and `page_for_privacy_policy`.
+3. Page quality rules:
+   - Create every page as **draft** (`create-page`), set template via `update-page-settings`.
    - Write grounded, client-specific conversion copy with **exact 1 `<h1>` per page** and valid heading order (`H1 → H2 → H3`).
    - Add layered gradient scrims behind any text over photos/videos (`≥ 4.5:1` contrast).
-   - Configure **Atomic Forms (`e-form`)** with visible labels, redirect after submit (4.4+), and clear success/error messages (auto-exposed as WebMCP in 4.4+).
+   - Configure **Atomic Forms (`e-form`, Pro)** with visible labels, `height: auto; min-height: 46px;` inputs, short `390px` placeholders, redirect after submit (4.4+), and clear success/error messages (auto-exposed as WebMCP in 4.4+).
    - Assign clear **Structure panel labels** (`"Hero Section"`, `"Services Grid"`, `"FAQ Accordion"`).
    - Build reusable **Components** (Pro) for repeating complex blocks (pricing card, testimonial card, CTA strip).
 4. Apply **responsive overrides** across Tablet (`≤ 1024px`) and Mobile (`≤ 767px`):
    - **Always set `grid-template-rows: auto; grid-auto-rows: auto;`** on single-row `e-grid` containers (prevents phantom `repeat(2, 1fr)` blank gaps).
    - On alternating desktop split rows (image left / copy right), add `@media(--mobile) { order: -1; }` on the text column so mobile always renders **Heading/Copy → Image**.
-   - For Theme Builder fixed/sticky headers, use **`position: fixed; top: 0;` + matching `hdr-spacer`** (since `position: sticky` stops at the header wrapper's height) and consider the **Zero-JS `e-accordion` (`≡ Menu`)** mobile overlay drawer pattern in [page-composition-patterns.md](./examples/page-composition-patterns.md).
-   - Set form inputs to `height: auto; min-height: 46px;` (overrides `.e-form-input-base`'s `36px` default), keep placeholders short for `390px` screens, touch targets ≥ `44px × 44px`, and zero horizontal overflow.
+   - For Theme Builder fixed/sticky headers, use **`position: fixed; top: 0;` + matching `hdr-spacer`**, give frosted pills **`0.95–0.98` opacity + `backdrop-filter: blur(14px)`** (prevents scrolled text bleed-through), and make zero-JS `e-accordion` (`≡ Menu`) mobile drawers **`position: fixed; inset-inline: 12px; width: auto;`** (full-width card instead of narrow centered box).
+   - Keep touch targets ≥ `44px × 44px` and zero horizontal overflow.
 
 ### Phase 6: Inspect, Validate & Refine
-1. Call `get-page-structure` on each built page to verify clean DOM hierarchy, zero empty/orphan containers, semantic tags (`header`, `main`, `section`, `article`, `footer`, `nav`), and class reuse (minimal `local` overrides).
+1. Call `get-page-structure` (`include_content: false` for tree skeleton; pass `element_id` when using `include_content: true`) on each built page to verify clean DOM hierarchy, zero empty/orphan containers, semantic tags (`header`, `main`, `section`, `article`, `footer`, `nav`), and class reuse (minimal `local` overrides).
 2. Run a **Design System & Zero-Custom-Code Audit** across all live pages:
    - Confirm Kit **Default Styles (`h1`–`h3`, `p`, `a`, `button`)** reference active brand variables (not legacy fonts/colors), delete unused legacy variables/classes after rebrands, and tokenize every accent color (`0` raw hex in `local-*-frontend-*.css`).
    - Confirm **`0` raw HTML widgets**, **`0` `wp-custom-css` / Custom Code blocks**, **`0` custom JS**, and minimal Google Font families loaded.
-   - On Elementor 4.4+, run **Agent Ready** scan (`llms.txt`, `/index.md`, WebMCP) and verify **`/wp-sitemap.xml`** does not 404 (Permalinks → `Post name` → Save Changes flushes rewrite rules).
+   - Before trashing duplicate drafts, verify matching element counts + newer live timestamps and check `page_for_privacy_policy`. Never publish placeholder legal pages without owner-approved terms.
+   - On Elementor 4.4+, run **Agent Ready** scan (`llms.txt`, `/index.md`, WebMCP) — trigger `action: "run"` once, then read via `action: "read"` if it times out — and verify **`/wp-sitemap.xml`** does not 404 (Permalinks → `Post name` → Save Changes flushes rewrite rules).
 3. If you exported a page JSON tree, run:
    ```bash
    python3 scripts/validate_elementor_plan.py <client-design-system.json> --page <page-export.json>
    ```
 4. If live styles look stale after publishing or `replace_children`, check the `ver=` hash on `local-<id>-frontend-*.css`, call `elementor-clear-cache` **once**, and remind the user to purge page caches (LiteSpeed / WP Rocket / CDN). Generate preview links (`create-preview-link`) for internal QA — **never share throwaway preview token URLs with the user** (share `edit_url` or WordPress `preview_url`).
-5. If browser preview tools are available, inspect **Desktop (1440px)**, **Tablet (768px)**, and **Mobile (390px)** visually: hero framing, text readability over images, card height alignment, alternating row order, **sticky/fixed header pinned at `y = 0` on scroll**, **mobile drawer open/close overlay**, form input heights & placeholders, broken links, and console/image 404s.
+5. If browser preview tools are available, inspect **Desktop (1440px)**, **Tablet (768px)**, and **Mobile (390px)** visually: verify zero-interaction first paint (no FOUC), scroll to `y = 0` before checking the hero, check **fixed header pinned with no text bleed**, **full-width mobile drawer open/close**, form input heights & placeholders, broken links, and console/image 404s.
 6. Fix defects surgically with `manage-elements` (or undo via revision on 4.4+ if a layout mutation went sideways). Remember: editing a *published* Theme Builder Header/Footer can leak updated CSS ahead of staged HTML — verify live immediately or duplicate as a new draft template first.
 
 ### Phase 7: Client Handoff & Approval Gate

@@ -137,6 +137,27 @@ def validate_design_system(data: dict[str, Any]) -> tuple[list[str], list[str]]:
             if not isinstance(cls, str) or not CLASS_NAME_RE.match(cls):
                 warnings.append(f"Class name '{cls}' does not follow kebab-case / BEM convention.")
 
+        # Elementor V4 cascade check: modifiers (foo--bar) must appear BEFORE base (foo)
+        pos_map = {cls: idx for idx, cls in enumerate(classes) if isinstance(cls, str)}
+        for cls, idx in pos_map.items():
+            if "--" in cls:
+                base = cls.split("--", 1)[0]
+                if base in pos_map and idx > pos_map[base]:
+                    errors.append(
+                        f"Class order bug: modifier '{cls}' (index {idx}) appears AFTER base '{base}' "
+                        f"(index {pos_map[base]}). In Elementor V4, earlier classes override later ones."
+                    )
+
+    # Raw hex leak check inside default_styles
+    if isinstance(defaults, dict):
+        for tag, props in defaults.items():
+            if isinstance(props, dict):
+                for prop_name, prop_val in props.items():
+                    if isinstance(prop_val, str) and re.search(r"#[0-9a-fA-F]{3,6}\b", prop_val):
+                        warnings.append(
+                            f"Raw hex in default_styles.{tag}.{prop_name} ({prop_val!r}); use var(--color-*) token."
+                        )
+
     return errors, warnings
 
 
@@ -168,6 +189,8 @@ def validate_page_tree(page_data: Any) -> tuple[list[str], list[str]]:
 
     seen_ids: set[str] = set()
     h1_count = 0
+    heading_levels: list[int] = []
+    dead_links = 0
     max_depth = 0
     atomic_count = 0
     classic_count = 0
@@ -197,11 +220,23 @@ def validate_page_tree(page_data: Any) -> tuple[list[str], list[str]]:
 
         if w_type == "e-heading":
             tag = str(extract_prop_value(settings.get("tag", ""))).lower()
+            if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+                heading_levels.append(int(tag[1]))
             if tag == "h1":
                 h1_count += 1
         elif w_type == "heading":
-            if str(settings.get("header_size", "")).lower() == "h1":
+            hsize = str(settings.get("header_size", "")).lower()
+            if hsize in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+                heading_levels.append(int(hsize[1]))
+            if hsize == "h1":
                 h1_count += 1
+
+        if w_type == "e-button":
+            link_val = extract_prop_value(settings.get("link", {}))
+            if isinstance(link_val, dict):
+                dest = extract_prop_value(link_val.get("destination", link_val.get("url", "")))
+                if isinstance(dest, str) and dest.strip() == "#":
+                    dead_links += 1
 
         if w_type == "e-image":
             alt = settings.get("alt")
@@ -212,6 +247,14 @@ def validate_page_tree(page_data: Any) -> tuple[list[str], list[str]]:
         warnings.append("Page contains 0 H1 headings (SEO requires exactly 1 H1 per page).")
     elif h1_count > 1:
         warnings.append(f"Page contains {h1_count} H1 headings (recommended: exactly 1 H1 per page).")
+
+    for prev_lvl, next_lvl in zip(heading_levels, heading_levels[1:]):
+        if next_lvl > prev_lvl + 1:
+            warnings.append(f"Heading level jump detected: H{prev_lvl} -> H{next_lvl} (avoid skipping levels).")
+            break
+
+    if dead_links:
+        warnings.append(f"Found {dead_links} e-button link(s) pointing to '#' (wire real URLs before launch).")
 
     if max_depth > 7:
         warnings.append(f"Deep container nesting detected (max depth={max_depth}); keep <= 6 for lean DOM.")

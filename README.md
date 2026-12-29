@@ -43,11 +43,19 @@ python3 elementor-v4-mcp-builder/scripts/validate_elementor_plan.py \
   my-client-design-system.json --page my-page-export.json
 ```
 
-## What's New (Production Field Upgrades)
-- **Fixed Header + Zero-JS Mobile Hamburger Drawer** (`e-accordion` `<details>`/`<summary>` overlay + `hdr-spacer` pattern) — solves Theme Builder `position: sticky` scroll-away and works with zero JS or WP menu dependency.
-- **Elementor 4.4.x Gotchas**: `e-grid` phantom `repeat(2, 1fr)` rows fix, staged Theme Builder CSS leakage warning, stale `local-<id>-frontend-*.css` hash check, `svg_not_allowed` 4× PNG fallback, shared-hosting MCP concurrency rules, and 64-char MCP server key limit.
-- **Mobile & Form Polish**: Alternating split-row `@media(--mobile) { order: -1; }`, `e-form-input` `min-height: 46px` override, and `390px` placeholder hygiene.
-- **Rebrand & Zero-Custom-Code Audit**: Kit Default Styles re-pointing order (`h1`–`h3`, `p`, `a`, `button`), legacy variable/class pruning, `0` raw hex check, Google Font bloat check, and Agent Ready + `/wp-sitemap.xml` permalink verification.
+## Core Capabilities
+- **V4 Design System First**: Variables → Default Styles → Global Classes (`reorder-classes` priority: specific modifiers earlier, base classes later) → Pages/Templates.
+- **Native Atomic Composition**: Reusable patterns for fixed headers, zero-JS mobile drawers (`e-accordion`), split editorial heroes, responsive `e-grid` layouts, lists, FAQs, Atomic Forms (`e-form`), and footers.
+- **Elementor 4.4+ & MCP Safety**: Streamable HTTP `2025-11-25` support, `get-page-structure` pagination, staged Theme Builder edits, duplicate-draft safety checks, and `Agent Ready` launch checks.
+- **Design & Responsive QA**: Anti-template visual planning, WCAG AA contrast validation, image ratio/alt text standards, zero-interaction first-paint check, and Core Web Vitals targets.
 
-## Usage Prompt Example
-> Use the `elementor-v4-mcp-builder` skill to build a website for **[Client Name]** ([industry], [target audience], [goal]). First inspect the connected Elementor MCP site, verify Site Settings, create and validate the V4 Design System (Variables → Default Styles → Global Classes), prepare media specs/uploads, and build the pages as drafts for review.
+## Copy-Paste Starter Prompts (Any AI Agent)
+
+### 1. Build a Complete Website (Design System → All Pages)
+> Use the `elementor-v4-mcp-builder` skill to build a complete Elementor V4 website for **[Client Name]** ([industry], [city/language], [target audience], [primary goal: quote / booking / call / purchase]). First inspect the connected Elementor MCP site and Site Settings, create and validate the Design System (Variables → Default Styles → Global Classes ordered modifier→base), build the Header, Footer, Home, core inner pages, and Legal/Thank-You drafts, wire all links, run responsive QA, and pause for my approval before publishing.
+
+### 2. Design System Only
+> Use the `elementor-v4-mcp-builder` skill to set up a clean Elementor V4 Design System for **[Brand Name]** ([colors / personality / fonts]). Validate WCAG contrast and class ordering locally with `validate_elementor_plan.py` before updating Variables, Default Styles, and Global Classes.
+
+### 3. Redesign / Upgrade an Existing Site
+> Use the `elementor-v4-mcp-builder` skill to audit and redesign **[Site URL / existing pages]** in Elementor V4 without touching live pages directly. Keep changes in drafts, reuse brand assets, preserve existing URLs/SEO structure, and show preview links before publishing.

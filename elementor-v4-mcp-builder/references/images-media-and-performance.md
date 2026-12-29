@@ -76,15 +76,16 @@ Whenever placing text on top of a hero or banner photo (or background video):
 ## 6. Performance & Elementor 4.4 Agent Ready Launch QA
 
 ### Core Web Vitals Checklist
-- [ ] **LCP (< 2.5s)**: Hero image is eager-loaded (NOT lazy), sized ≤ 1920px WebP/AVIF, compressed; no giant render-blocking sliders/videos above the fold.
+- [ ] **LCP (< 2.5s)**: Hero image is eager-loaded (NOT lazy), sized ≤ 1920px WebP/AVIF, compressed; no giant render-blocking sliders/videos above the fold. Verify `fetchpriority="high"` is on the hero photo rather than the header logo (`e-image` has no native `fetchpriority` control).
 - [ ] **CLS (< 0.1)**: All images have explicit `width`/`height` or `aspect-ratio`; fonts use `font-display: swap` (or preloaded local `.woff2`).
 - [ ] **INP (< 200ms)**: Minimal JS bloat; native V4 Atomic Elements instead of heavy third-party widget packs; clean shallow DOM tree.
-- [ ] **Caching**: Clear Elementor cache & regenerate CSS; verify page cache (LiteSpeed/WP Rocket/Cloudflare) doesn't serve stale CSS.
-- [ ] **No 404s or Mixed Content**: Confirm every asset loads via HTTPS with HTTP 200 (zero broken external image URLs).
+- [ ] **Single Cache Stack & No FOUC**: Keep **one** caching/optimization plugin (overlapping optimizers that defer Elementor CSS behind interaction cause unstyled first-paint FOUC). Avoid async/critical-CSS modes that flash V4 layouts; clear Elementor cache and page cache after publishing.
+- [ ] **No 404s or Mixed Content**: Confirm every asset loads via HTTPS with HTTP 200 (zero broken image URLs or orphaned `post-*.css` 404s).
+- [ ] **Media Library Alt Backfill**: Audit `/wp-json/wp/v2/media` and backfill blank alt text on real photos (skip internal `Elementor-post-screenshot_*.png` files).
 
 ### Elementor 4.4+ Agent Ready Check (Optional Client Bonus)
 After visual QA passes on Elementor **4.4.3+**:
-- Run **Elementor → Agent Ready → Readiness Score** to inspect **Find / Read / Act** scores.
+- Run **Elementor → Agent Ready → Readiness Score** to inspect **Find / Read / Act** scores (trigger `action: "run"` once and poll with `action: "read"` if your client times out).
 - Enable **llms.txt** and **Markdown pages** only if the client wants AI discoverability (note: confirm `noindex` pages remain excluded — fixed in 4.4.3!).
 - Verify every **Atomic Form (`e-form`)** has clear field labels & descriptions so automatic **WebMCP** discovery works cleanly.
 - Configure **Bot Access** rules in `robots.txt` per client preference (Search / Answer / Train).

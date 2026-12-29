@@ -113,8 +113,10 @@ Order matters! Variables MUST exist before Classes reference them.
 2. manage-global-variable              → create Color, Font, and Size variables (semantic tokens)
 3. manage-default-styles               → set tag baselines (h1–h6, p, a, div padding:0, img, button, input)
 4. manage-classes                      → create reusable base + variant classes (referencing variable IDs)
-5. reorder-classes                     → order from broad/base → specific/modifier (prevents conflicts)
+5. reorder-classes                     → order specific/modifier BEFORE broad/base (earlier overrides later!)
 ```
+
+> **Elementor Free vs Pro Adaptation**: On **Free** sites (no `manage-site-parts`, `manage-component`, `e-form`, or `e-collection-loop`), build pages cleanly with native V4 Atomic Elements, use Hello Elementor's header/footer or saved reusable sections, and flag forms/dynamic archives for a compatible free plugin (e.g., WPForms / Contact Form 7) or Pro upgrade.
 
 ### Phase C: Media Preparation
 ```text
@@ -187,6 +189,11 @@ Some client sites use third-party MCP plugins alongside or instead of official E
    - **`default_styles` vs `e-form` inputs**: `e-form-input` defaults to `height: 36px`; explicitly style `height: auto; min-height: 46px;` for mobile tap targets and keep placeholders short enough for `390px` screens.
    - **`e-svg` Font Awesome alias warnings**: Always visually verify rendered `e-svg` icons even when copied verbatim from `find-icons`; clean typographic badges or pure CSS bar icons are reliable fallbacks for UI chrome.
    - **Agent Ready 4.4+ & XML sitemap check**: Calling `elementor-enable-agent-ready` enables `llms_txt`, `markdown_content`, `bot_access_control`, `agent_discovery`, and `browser_tools` (WebMCP). Always probe `/sitemap.xml` and `/wp-sitemap.xml` (a `404` on `/wp-sitemap.xml` usually means **Settings → Permalinks → `Post name` → Save Changes** is needed to flush rewrite rules!). Note that caching plugins like LiteSpeed don't vary on `Accept` by default, so `/index.md` twin URLs work cleanly even when `Vary: Accept` isn't emitted.
+   - **MCP `2025-11-25` header requirement**: WordPress MCP Adapter (`v1.0.0+`) requires `MCP-Protocol-Version: 2025-11-25` alongside `Mcp-Session-Id` on every request after `initialize`.
+   - **`get-page-structure` requires `element_id` when `include_content: true`**: Fetch the skeleton first (`include_content: false`), then query individual node IDs with `include_content: true`.
+   - **`elementor-agent-ready-scan` (`action: "run"`) timeouts**: Call `action: "run"` once (never retry in a loop!), let it finish server-side, then fetch the score with `action: "read"`.
+   - **`manage-elements` staging & `reorder-classes` order**: `manage-elements` on a published Theme Builder part stages changes (`staged: true` + `undo_revision_id`) until `publish-document`. In `reorder-classes`, **classes earlier in the order override later ones** (put specific modifiers *before* broad bases).
+   - **Safe duplicate draft cleanup**: Before trashing old drafts, confirm matching element count + newer live timestamp and check `wp/v2/settings → page_for_privacy_policy`.
    - Image validation errors on MCP updates in early 4.4.0 → fixed in `4.4.1+`; verify attachment IDs come from `list-assets` or valid uploaded media.
    - If a layout edit goes wrong on 4.4+ → use **Undo via revision** (`manage-revisions`) immediately rather than stacking compensating edits.
 6. **Security**: Never expose Application Passwords, never run arbitrary raw SQL, never paste raw HTML/JS `<script>` blocks into `e-paragraph` or HTML widgets to bypass native Atomic elements.

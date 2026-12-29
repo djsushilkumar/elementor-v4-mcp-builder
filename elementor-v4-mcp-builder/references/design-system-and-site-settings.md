@@ -63,13 +63,13 @@ Layer 2: DEFAULT STYLES (HTML Tag Baselines)
    └── h1–h6, p, a, div (padding: 0!), section, img, button, input, ul, li
          │
          ▼
-Layer 3: GLOBAL CLASSES (Reusable Style Sets, ordered Base → Modifier)
-   ├── Layout     → .section, .container, .stack-sm/md/lg, .grid-2/3/4, .cluster
+Layer 3: GLOBAL CLASSES (Reusable Style Sets, ordered Modifier → Base so modifiers win!)
+   ├── Layout     → .section--dark, .section--surface, .section, .container--narrow, .container, .stack-sm/md/lg, .grid-2/3/4, .cluster
    ├── Surface    → .surface-base, .surface-alt, .surface-dark, .surface-brand
    ├── Typography → .display-xl, .heading-lg/md/sm, .text-lead, .text-muted, .text-sm
-   ├── Actions    → .btn, .btn--primary, .btn--secondary, .btn--ghost, .btn--sm, .btn--lg
-   ├── Components → .card, .card--elevated, .card--bordered, .badge, .nav-link, .footer-link
-   └── Media      → .img-cover, .img-rounded, .media-16-9, .media-4-3, .media-1-1, .hero-overlay
+   ├── Actions    → .btn--primary, .btn--secondary, .btn--ghost, .btn--sm, .btn--lg, .btn
+   ├── Components → .card--elevated, .card--bordered, .card, .badge, .nav-link, .footer-link
+   └── Media      → .img-portrait, .img-cover, .img-rounded, .media-16-9, .media-4-3, .media-1-1, .hero-overlay
 ```
 
 ### Variable Naming Convention (Clean, Semantic, Client-Proof)
@@ -122,7 +122,7 @@ Never name variables after their color (`--blue` breaks if the client rebrands t
 ## 3. Essential Default Styles (`manage-default-styles`)
 
 Set clean tag defaults once so every new Atomic Element looks sharp instantly:
-- `div`: `padding: 0` (overrides Flexbox's legacy 10px default padding!)
+- `div`: `padding: 0` (overrides Flexbox's legacy 10px default padding on **greenfield** builds; when retrofitting onto an *already-live* site with existing `local-*` classes, prefer `box-sizing: border-box;` first to avoid collapsing legacy spacing!)
 - `body` / `p`: `font-family: var(--font-body)`, `font-size: 1rem`, `line-height: 1.65`, `color: var(--color-text)`, `margin-block: 0`
 - `h1`–`h6`: `font-family: var(--font-display)`, `color: var(--color-text)`, `margin-block: 0`, balanced weights & tight line-heights
 - `a`: `color: var(--color-primary)`, smooth hover transition, clear `:focus-visible` outline
