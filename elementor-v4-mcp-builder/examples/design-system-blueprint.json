@@ -1,0 +1,123 @@
+{
+  "$comment": "Template Elementor V4 Design System Blueprint — Customize all brand values per client brief BEFORE creating Variables/Classes via Elementor MCP. Run scripts/validate_elementor_plan.py to verify WCAG contrast & hygiene.",
+  "meta": {
+    "client_name": "[REPLACE_CLIENT_NAME]",
+    "industry": "[REPLACE_INDUSTRY]",
+    "elementor_min_version": "4.4.3",
+    "direction": "ltr",
+    "content_width_px": 1240,
+    "breakpoints": {
+      "desktop": ">1024px",
+      "tablet": "1024px",
+      "mobile": "767px"
+    }
+  },
+  "variables": {
+    "colors": {
+      "color-primary": "#1E4B6E",
+      "color-primary-hover": "#163A56",
+      "color-primary-soft": "#EAF1F6",
+      "color-secondary": "#3B6E5C",
+      "color-accent": "#B45309",
+      "color-bg": "#FFFFFF",
+      "color-surface": "#F5F7F9",
+      "color-surface-dark": "#141D26",
+      "color-text": "#17212B",
+      "color-text-muted": "#52606D",
+      "color-text-inverse": "#F8FAFC",
+      "color-border": "#D9E1E8",
+      "color-success": "#166534",
+      "color-error": "#B91C1C"
+    },
+    "fonts": {
+      "font-display": "Plus Jakarta Sans",
+      "font-body": "Source Sans 3"
+    },
+    "sizes": {
+      "container-max": "1240px",
+      "container-narrow": "740px",
+      "space-1": "4px",
+      "space-2": "8px",
+      "space-3": "12px",
+      "space-4": "16px",
+      "space-5": "24px",
+      "space-6": "32px",
+      "space-7": "48px",
+      "space-8": "64px",
+      "space-9": "96px",
+      "space-section": "clamp(4rem, 7vw, 6.5rem)",
+      "radius-sm": "4px",
+      "radius-md": "8px",
+      "radius-lg": "12px",
+      "radius-pill": "9999px"
+    }
+  },
+  "contrast_pairs": [
+    { "fg": "color-text", "bg": "color-bg", "min_ratio": 7.0, "label": "Body text on base bg" },
+    { "fg": "color-text-muted", "bg": "color-bg", "min_ratio": 4.5, "label": "Muted text on base bg" },
+    { "fg": "color-text", "bg": "color-surface", "min_ratio": 7.0, "label": "Body text on surface" },
+    { "fg": "color-text-muted", "bg": "color-surface", "min_ratio": 4.5, "label": "Muted text on surface" },
+    { "fg": "color-text-inverse", "bg": "color-surface-dark", "min_ratio": 7.0, "label": "Inverse text on dark bg" },
+    { "fg": "color-text-inverse", "bg": "color-primary", "min_ratio": 4.5, "label": "Button text on primary" },
+    { "fg": "color-text-inverse", "bg": "color-primary-hover", "min_ratio": 4.5, "label": "Button text on primary hover" },
+    { "fg": "color-primary", "bg": "color-primary-soft", "min_ratio": 4.5, "label": "Badge text on primary soft" },
+    { "fg": "color-primary", "bg": "color-bg", "min_ratio": 4.5, "label": "Link color on base bg" }
+  ],
+  "default_styles": {
+    "div": { "padding": "0" },
+    "p": { "font-family": "var(--font-body)", "font-size": "1.0625rem", "line-height": "1.65", "color": "var(--color-text)", "margin-block": "0" },
+    "h1": { "font-family": "var(--font-display)", "font-size": "clamp(2.5rem, 5vw, 3.75rem)", "line-height": "1.08", "letter-spacing": "-0.025em", "font-weight": "700", "color": "var(--color-text)" },
+    "h2": { "font-family": "var(--font-display)", "font-size": "clamp(1.875rem, 3.2vw, 2.625rem)", "line-height": "1.15", "letter-spacing": "-0.02em", "font-weight": "700", "color": "var(--color-text)" },
+    "h3": { "font-family": "var(--font-display)", "font-size": "clamp(1.25rem, 2vw, 1.5rem)", "line-height": "1.25", "font-weight": "600", "color": "var(--color-text)" },
+    "a": { "color": "var(--color-primary)", "text-decoration": "none" },
+    "img": { "max-width": "100%", "height": "auto", "display": "block" },
+    "button": { "font-family": "var(--font-body)", "font-weight": "600", "cursor": "pointer" },
+    "input": { "padding-block": "12px", "padding-inline": "16px", "border": "1px solid var(--color-border)", "border-radius": "var(--radius-md)", "color": "var(--color-text)" }
+  },
+  "global_classes_order": [
+    "section",
+    "section--tight",
+    "section--dark",
+    "section--surface",
+    "container",
+    "container--narrow",
+    "stack-xs",
+    "stack-sm",
+    "stack-md",
+    "stack-lg",
+    "cluster",
+    "grid-2",
+    "grid-3",
+    "grid-4",
+    "split-hero",
+    "heading-lg",
+    "heading-md",
+    "heading-sm",
+    "text-lead",
+    "text-muted",
+    "text-sm",
+    "text-inverse",
+    "btn",
+    "btn--primary",
+    "btn--secondary",
+    "btn--inverse",
+    "card",
+    "card--bordered",
+    "badge",
+    "icon-sm",
+    "icon-md",
+    "media-frame",
+    "media-16-10",
+    "media-4-3",
+    "media-4-5",
+    "img-cover",
+    "img-portrait",
+    "hero-overlay",
+    "site-header",
+    "site-footer"
+  ],
+  "sync_to_v3_globals": {
+    "colors": ["color-primary", "color-secondary", "color-text", "color-accent"],
+    "fonts": ["font-display", "font-body"]
+  }
+}
