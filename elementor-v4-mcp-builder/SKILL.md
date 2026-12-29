@@ -94,17 +94,25 @@ Use [page-composition-patterns.md](./examples/page-composition-patterns.md) as s
    - Configure **Atomic Forms (`e-form`)** with visible labels, redirect after submit (4.4+), and clear success/error messages (auto-exposed as WebMCP in 4.4+).
    - Assign clear **Structure panel labels** (`"Hero Section"`, `"Services Grid"`, `"FAQ Accordion"`).
    - Build reusable **Components** (Pro) for repeating complex blocks (pricing card, testimonial card, CTA strip).
-4. Apply **responsive overrides** across Tablet (`≤ 1024px`) and Mobile (`≤ 767px`): grid columns stack, flex rows become columns, section padding tightens, touch targets ≥ `44px × 44px`, zero horizontal overflow.
+4. Apply **responsive overrides** across Tablet (`≤ 1024px`) and Mobile (`≤ 767px`):
+   - **Always set `grid-template-rows: auto; grid-auto-rows: auto;`** on single-row `e-grid` containers (prevents phantom `repeat(2, 1fr)` blank gaps).
+   - On alternating desktop split rows (image left / copy right), add `@media(--mobile) { order: -1; }` on the text column so mobile always renders **Heading/Copy → Image**.
+   - For Theme Builder fixed/sticky headers, use **`position: fixed; top: 0;` + matching `hdr-spacer`** (since `position: sticky` stops at the header wrapper's height) and consider the **Zero-JS `e-accordion` (`≡ Menu`)** mobile overlay drawer pattern in [page-composition-patterns.md](./examples/page-composition-patterns.md).
+   - Set form inputs to `height: auto; min-height: 46px;` (overrides `.e-form-input-base`'s `36px` default), keep placeholders short for `390px` screens, touch targets ≥ `44px × 44px`, and zero horizontal overflow.
 
 ### Phase 6: Inspect, Validate & Refine
 1. Call `get-page-structure` on each built page to verify clean DOM hierarchy, zero empty/orphan containers, semantic tags (`header`, `main`, `section`, `article`, `footer`, `nav`), and class reuse (minimal `local` overrides).
-2. If you exported a page JSON tree, run:
+2. Run a **Design System & Zero-Custom-Code Audit** across all live pages:
+   - Confirm Kit **Default Styles (`h1`–`h3`, `p`, `a`, `button`)** reference active brand variables (not legacy fonts/colors), delete unused legacy variables/classes after rebrands, and tokenize every accent color (`0` raw hex in `local-*-frontend-*.css`).
+   - Confirm **`0` raw HTML widgets**, **`0` `wp-custom-css` / Custom Code blocks**, **`0` custom JS**, and minimal Google Font families loaded.
+   - On Elementor 4.4+, run **Agent Ready** scan (`llms.txt`, `/index.md`, WebMCP) and verify **`/wp-sitemap.xml`** does not 404 (Permalinks → `Post name` → Save Changes flushes rewrite rules).
+3. If you exported a page JSON tree, run:
    ```bash
    python3 scripts/validate_elementor_plan.py <client-design-system.json> --page <page-export.json>
    ```
-3. Clear Elementor CSS cache (if available) and generate preview links (`create-preview-link`).
-4. If browser preview tools are available, inspect **Desktop (1440px)**, **Tablet (768px)**, and **Mobile (390px)** visually: hero framing, text readability over images, card height alignment, portrait crops, form labels, menu usability, broken links, and console/image 404s.
-5. Fix defects surgically with `manage-elements` (or undo via revision on 4.4+ if a layout mutation went sideways).
+4. If live styles look stale after publishing or `replace_children`, check the `ver=` hash on `local-<id>-frontend-*.css`, call `elementor-clear-cache` **once**, and remind the user to purge page caches (LiteSpeed / WP Rocket / CDN). Generate preview links (`create-preview-link`) for internal QA — **never share throwaway preview token URLs with the user** (share `edit_url` or WordPress `preview_url`).
+5. If browser preview tools are available, inspect **Desktop (1440px)**, **Tablet (768px)**, and **Mobile (390px)** visually: hero framing, text readability over images, card height alignment, alternating row order, **sticky/fixed header pinned at `y = 0` on scroll**, **mobile drawer open/close overlay**, form input heights & placeholders, broken links, and console/image 404s.
+6. Fix defects surgically with `manage-elements` (or undo via revision on 4.4+ if a layout mutation went sideways). Remember: editing a *published* Theme Builder Header/Footer can leak updated CSS ahead of staged HTML — verify live immediately or duplicate as a new draft template first.
 
 ### Phase 7: Client Handoff & Approval Gate
 Deliver a crisp summary (do **NOT** auto-publish!):

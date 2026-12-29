@@ -43,5 +43,11 @@ python3 elementor-v4-mcp-builder/scripts/validate_elementor_plan.py \
   my-client-design-system.json --page my-page-export.json
 ```
 
+## What's New (Production Field Upgrades)
+- **Fixed Header + Zero-JS Mobile Hamburger Drawer** (`e-accordion` `<details>`/`<summary>` overlay + `hdr-spacer` pattern) — solves Theme Builder `position: sticky` scroll-away and works with zero JS or WP menu dependency.
+- **Elementor 4.4.x Gotchas**: `e-grid` phantom `repeat(2, 1fr)` rows fix, staged Theme Builder CSS leakage warning, stale `local-<id>-frontend-*.css` hash check, `svg_not_allowed` 4× PNG fallback, shared-hosting MCP concurrency rules, and 64-char MCP server key limit.
+- **Mobile & Form Polish**: Alternating split-row `@media(--mobile) { order: -1; }`, `e-form-input` `min-height: 46px` override, and `390px` placeholder hygiene.
+- **Rebrand & Zero-Custom-Code Audit**: Kit Default Styles re-pointing order (`h1`–`h3`, `p`, `a`, `button`), legacy variable/class pruning, `0` raw hex check, Google Font bloat check, and Agent Ready + `/wp-sitemap.xml` permalink verification.
+
 ## Usage Prompt Example
 > Use the `elementor-v4-mcp-builder` skill to build a website for **[Client Name]** ([industry], [target audience], [goal]). First inspect the connected Elementor MCP site, verify Site Settings, create and validate the V4 Design System (Variables → Default Styles → Global Classes), prepare media specs/uploads, and build the pages as drafts for review.

@@ -4,17 +4,29 @@ Use these lean, semantic Atomic trees when composing sections via `elementor/bui
 
 ---
 
-## 1. Global Header (Theme Builder `header` — Pro)
+## 1. Global Header — Fixed Bar + Zero-JS Mobile Hamburger Drawer (Theme Builder `header` — Pro)
 ```text
-e-flexbox [tag=header, class="site-header", label="Site Header"]
-└── e-flexbox [class="container cluster", justify=space-between, align=center]
-    ├── e-image [alt="[Client] — Home", link="/", width=~140-180px SVG/WebP, label="Site Logo"]
-    ├── e-flexbox [tag=nav, class="cluster", gap=var(--space-6), aria-label="Primary", label="Main Nav"]
-    │   └── (4–6 nav links or allowlisted V3 nav-menu for built-in mobile drawer)
-    └── e-button [class="btn btn--primary", text="Book a Consultation", link="/contact", label="Header CTA"]
+e-div-block [tag=header, class="site-header", position=fixed, top=0, left=0, right=0, z-index=9999, label="hdr-shell"]
+└── e-div-block [class="container", display=flex, justify=space-between, align=center, mobile="position: static; min-height: 64px; flex-wrap: nowrap;", label="hdr-row"]
+    ├── e-image [alt="[Client] — Home", link="/", width=192px (mobile 148px), label="hdr-logo"]
+    ├── e-div-block [tag=nav, display=flex, gap=28px, mobile="display: none;", label="hdr-links"]
+    │   └── (4–6 e-button links — Home, About, Services, Pricing, Contact)
+    ├── e-button [class="btn btn--primary", mobile="display: none;", text="Free Checkup", link="/contact/", label="hdr-cta"]
+    └── e-accordion [default_state="all_collapsed", show_icon=false, display=none, mobile="display: flex; width: auto; position: static; margin-inline-start: auto;", label="mob-acc"]
+        └── e-accordion-item [position=static, label="mob-item"]
+            ├── e-accordion-item-header [min-height=44px, padding="0 14px", list-style=none, label="mob-btn"]
+            │   └── e-accordion-item-title [display=flex, gap=8px, align=center, label="mob-title"]
+            │       ├── e-div-block [display=flex, flex-direction=column, gap=4px, label="mob-bars"]  // 3 decorative 18x2px CSS bars
+            │       └── e-paragraph [tag=span, text="Menu", label="mob-lbl"]                          // Accessible name!
+            └── e-accordion-item-content [position=absolute, top=100%, left=0, right=0, width=100%, z-index=1000, label="mob-content"]
+                ├── (6 full-width e-button nav links, min-height: 48px, bottom hairline divider)
+                └── e-div-block [stack] → Primary CTA + WhatsApp/Secondary CTA (min-height: 46px)
+
+e-div-block [decorative=true, width=100%, height="97px", mobile="height: 85px;", bg=var(--surface-header), label="hdr-spacer"]
 ```
-- **Mobile (≤ 767px)**: Collapse links into accessible drawer/menu widget; ensure touch targets ≥ `44px`.
-- **Sticky**: Set `position: sticky; top: 0; z-index: 100` with `background: var(--color-bg)` and `1px` bottom border `var(--color-border)`.
+- **Why `position: fixed` + `hdr-spacer` (NOT `sticky`):** Inside Theme Builder's `<header data-elementor-type="header">` wrapper, `position: sticky` stops sticking at the wrapper's own height (`~97px`). Fixed + an exact-height spacer keeps the bar pinned at `y = 0` on every page and viewport without touching individual pages.
+- **Why `e-accordion` for mobile drawer:** Uses native `<details>`/`<summary>` — **zero JS**, zero dependency on a WordPress menu existing, and works cleanly even when `e-svg` icon aliases warn.
+- **Mobile drawer overlay rule:** Set `position: static;` on `hdr-row`, `mob-acc`, and `mob-item` so `mob-content` (`position: absolute; top: 100%; left: 0; right: 0;`) spans full viewport width right beneath the bar without pushing page content inline.
 
 ---
 

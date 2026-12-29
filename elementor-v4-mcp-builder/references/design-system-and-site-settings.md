@@ -132,7 +132,22 @@ Set clean tag defaults once so every new Atomic Element looks sharp instantly:
 
 ---
 
-## 4. V3 ↔ V4 Sync & Multi-Client Export
+## 4. Rebrand Cleanup & Zero-Custom-Code Audit
+
+When rebranding an existing Elementor V4 site (or finishing any build), run this exact verification & cleanup pass:
+1. **Update Kit Default Styles FIRST (`h1`–`h3`, `p`, `a`, `button`)**:
+   - Point every tag default strictly to the **new** `--brand-*` font & color variables (`mode: "replace"`). Leaving Default Styles on old tokens causes invisible headings on dark sections and wastes HTTP requests loading old Google Fonts (`Manrope`, `IBM Plex Sans`, etc.).
+2. **Tokenize Every Single Color**:
+   - Even minor accents (e.g., 5-star review gold `#F5A623`) belong in a named variable (`--brand-star-gold`) so compiled `local-*-frontend-*.css` files reach **`0` raw hex colors**.
+3. **Prune Legacy Variables & Classes (ONLY After Step 1)**:
+   - Confirm `0` live pages reference legacy variables or old classes (e.g., `v2-*`), then delete unused Global Classes (`manage-classes`) and unused legacy Variables (`manage-global-variable`) from the active Kit.
+   - Re-check live `post-6.css` (`:root`) to confirm legacy tokens are gone and clear Elementor cache.
+4. **Zero-Custom-Code & Font Audit**:
+   - Confirm across every live page: **`0` raw HTML widgets**, **`0` `wp-custom-css` / Custom Code blocks**, **`0` custom JS** *(note: Elementor `4.4+` core handles like `v2-frontend-handlers-js`, `v2-alpinejs-js`, `v2-form-handlers-js` are built-in runtime scripts, not user JS!)*, **`0` raw hex colors**, and **only 2–3 Google Font families** loaded (enable **Disable Default Colors & Fonts** in Elementor Settings to drop stock `Roboto` / `Roboto Slab`; delete obsolete draft pages if old fonts stay enqueued).
+
+---
+
+## 5. V3 ↔ V4 Sync & Multi-Client Export
 
 - **Syncing V4 Variables to V3 Globals** (for hybrid sites using V3 Theme/Woo widgets):
   In **Variables Manager** → click `⋮` on each Color or Font variable → **Sync to Global Colors** / **Sync to Global Fonts** → Save.
@@ -146,7 +161,7 @@ Set clean tag defaults once so every new Atomic Element looks sharp instantly:
 
 ---
 
-## 5. Client Discovery Brief → Design System Worksheet
+## 6. Client Discovery Brief → Design System Worksheet
 
 Before creating ANY variable or class for a client, fill out this compact brief (ask the user if critical items are missing):
 

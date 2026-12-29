@@ -130,10 +130,14 @@ Optional extra breakpoints (up to 6 total): `widescreen`, `laptop`, `tablet_extr
 **Responsive Rules:**
 - Style desktop first, then override down at Tablet and Mobile.
 - Switch multi-column grids (`repeat(3, 1fr)` → Tablet `repeat(2, 1fr)` → Mobile `1fr`).
-- Switch row flexboxes to `column` on mobile (check visual reading order with `order` if image should appear above/below copy).
+- **Always declare `grid-template-rows: auto; grid-auto-rows: auto;`** on single-row `e-grid` containers — Elementor V4 `e-grid` defaults can emit `repeat(2, 1fr)`, creating giant phantom empty rows below cards!
+- Switch row flexboxes to `column` on mobile. On **alternating desktop split rows** (Image-Left / Text-Right on rows 2 & 4), add `@media(--mobile) { order: -1; }` on the **text column** so mobile always stacks **Heading/Copy → Image** instead of two back-to-back images.
+- **Sticky Theme Builder Headers**: `position: sticky; top: 0;` inside a Theme Builder Header (`<header data-elementor-type="header">`) only sticks inside the header wrapper's own height and scrolls away! Use `position: fixed; inset-block-start: 0; inset-inline-start: 0; inset-inline-end: 0; width: 100%; z-index: 9999;` paired with a decorative `hdr-spacer` container directly underneath matching the header height on Desktop & Mobile (e.g., `97px` / `85px`).
 - Reduce section vertical padding on mobile via variables (`--space-section-desktop` → `--space-section-mobile`).
 - Scale headings fluidly using `clamp()` or explicit tablet/mobile `font-size` overrides.
-- Guarantee touch targets ≥ `44px × 44px` for all buttons, nav links, and form controls on mobile.
+- Guarantee touch targets ≥ `44px × 44px` for all buttons, nav links, and form inputs (`height: auto; min-height: 46px;` overrides `.e-form-input-base`'s `36px` default!).
+- Keep mobile form placeholders short enough to fit `~290px` width at `390px` viewport without clipping.
+- Prefer standard atomic-friendly CSS declarations (`padding`, `border-width`/`border-style`/`border-color`, single-value `gap`) over `padding-block:`/`padding-inline:`/per-side border shorthands to minimize Elementor auto-generating `custom_css` fallback rules with `\n` escapes.
 - Prevent horizontal scroll (`overflow-x: clip` / no fixed `px` widths wider than `100%`).
 
 ---
